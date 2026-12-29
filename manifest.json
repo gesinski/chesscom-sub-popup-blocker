@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Chess.com Subscription Popup Blocker",
+  "version": "0.1.0",
+  "description": "Hides subscription and upgrade popups on Chess.com.",
+  "content_scripts": [
+    {
+      "matches": ["*://*.chess.com/*"],
+      "css": ["hide.css"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chesscom-sub-popup-blocker@local",
+      "strict_min_version": "109.0"
+    }
+  }
+}
