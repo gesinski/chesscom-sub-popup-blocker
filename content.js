@@ -20,7 +20,7 @@ function closeMembershipModal() {
 
     lastClicked.set(dialog, now);
     closeBtn.click();
-    console.log('[Sub Blocker] Zamknięto popup przyciskiem X.');
+    console.log('[Sub Blocker] Closed popup using the X button.');
   });
 }
 
@@ -36,3 +36,13 @@ observer.observe(document.body, {
 });
 
 closeMembershipModal();
+
+document.addEventListener('click', (event) => {
+  const reviewLink = event.target.closest(
+    '.game-review-buttons-component a[href*="/analysis/"], .game-over-modal-shell-buttons a[href*="/analysis/"]'
+  );
+  if (!reviewLink) return;
+
+  event.stopPropagation();
+  console.log('[Sub Blocker] Allowed click through to analysis.');
+}, true);

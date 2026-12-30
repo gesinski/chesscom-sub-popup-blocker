@@ -4,10 +4,11 @@ Firefox extension that hides annoying subscription and upgrade popups on Chess.c
 
 ## How it works
 
-Chess.com uses `<dialog>` modals for subscription prompts that block clicks and dim the background until properly closed. Just hiding them with CSS isn't enough, so this extension does two things:
+Chess.com uses `<dialog>` modals for subscription prompts that block clicks and dim the background until properly closed, and intercepts clicks on some analysis buttons to show upgrade prompts. Just hiding them with CSS isn't enough, so this extension does three things:
 
 - `hide.css` hides `#modal-upgrade` so it doesn't flash on screen.
 - `content.js` watches for `#modal-upgrade` and any open `dialog.cc-modal-component` containing a `/membership` link via `MutationObserver`, then clicks the close button (`.cc-modal-close-component`) so the page stays clickable. Includes a 1s cooldown (`WeakMap`) to prevent click loops.
+- `content.js` also intercepts clicks in the capture phase (`stopPropagation()`) on the analysis links in `.game-review-buttons-component` and `.game-over-modal-shell-buttons` so they navigate directly to `/analysis/` instead of triggering a subscription popup.
 
 ## Install (temporary)
 
@@ -21,6 +22,6 @@ Temporary add-ons reset when you close Firefox. If you want to keep it permanent
 
 Chess.com occasionally changes its class names, so selectors might break over time. If a popup slips through, inspect it and update `hide.css` / `content.js`.
 
-Last tested: 2026-12-29
+Last tested: 2026-12-30
 
 Not affiliated with or endorsed by Chess.com. Only hides promotional popups locally in your browser – does not unlock paid features.
